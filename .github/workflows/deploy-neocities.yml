@@ -25,6 +25,7 @@ jobs:
         run: |
           mkdir -p neocities-dist
           cp index.html neocities-dist/index.html
+          cp jm-partilha.html jm-partilha.js neocities-dist/
           cp logo-pke-automotive.png neocities-dist/logo-pke-automotive.png
           cp pke-login-mclaren-720s.png neocities-dist/pke-login-mclaren-720s.png
 
