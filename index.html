@@ -344,7 +344,22 @@ body{font-family:"Segoe UI Variable Text","Segoe UI",Arial,sans-serif;font-stret
 #tasks.lightMonth .status-done{background:#daf5ed;color:#056257}
 #tasks .agendaGrid span{font-size:13px;color:#49687d;padding:5px 0}
 #tasks.lightMonth .agendaGrid button{position:relative;height:clamp(78px,7vw,142px);padding:0;font-size:21px;font-weight:600}
-#tasks.lightMonth .agendaGrid button:is(:hover,[aria-pressed=true]){background:#dff5ef!important;border-color:#41b4a1!important;color:#005e55!important}
+#tasks.lightMonth .agendaGrid button[aria-pressed=true]{background:#dff5ef!important;border-color:#41b4a1!important;color:#005e55!important}
+@media (hover:hover) and (pointer:fine){
+ #tasks.lightMonth .agendaGrid button[data-day]:hover{
+  background:#d6efff!important;border-color:#80c4ed!important;color:#104569!important;
+  box-shadow:0 3px 8px #418cc32b;
+ }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ #tasks.lightMonth .agendaGrid button[data-day]{transition:background-color .18s,border-color .18s,box-shadow .18s!important}
+ #tasks.lightMonth .agendaGrid button[data-day]:hover{animation:agendaSway 1.6s ease-in-out infinite}
+ @keyframes agendaSway{
+  0%,100%{transform:none}
+  25%{transform:translateY(-2px) rotate(-.7deg)}
+  75%{transform:translateY(-2px) rotate(.7deg)}
+ }
+}
 #tasks .agendaGrid [aria-current] {text-decoration:underline;text-underline-offset:5px}
 #tasks .agendaGrid{container-type:inline-size}
 #tasks .agendaLegend{order:2;display:flex;justify-content:center;flex-wrap:wrap;gap:6px;font-size:12px}
